@@ -88,18 +88,6 @@ app.use('/api/orders', orderRoutes);
 app.use('/api/customer', customerAuthRoutes);
 app.use('/api/festivals', festivalRoutes);
 
-// Welcome message for root
-app.get('/', (req, res) => {
-  res.json({
-    message: 'Welcome to Payal Novelty Store API Server',
-    status: 'Running',
-    endpoints: {
-      health: '/health',
-      festivals: '/api/festivals',
-      products: '/api/products'
-    }
-  });
-});
 
 // Health Check
 app.get('/health', (req, res) => {
