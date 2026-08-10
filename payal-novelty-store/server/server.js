@@ -38,11 +38,6 @@ const PORT = process.env.PORT || 5000;
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// 1. Security Headers
-app.use(helmet({
-  contentSecurityPolicy: false, // Disabled for static assets simplicity
-  crossOriginResourcePolicy: { policy: 'cross-origin' }
-}));
 
 // 2. CORS setup
 const allowedOrigins = process.env.ALLOWED_ORIGINS 
