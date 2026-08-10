@@ -93,13 +93,13 @@
 
 [data-theme="patriotic-pride"] {
   --primary: #FF9933; /* Indian Saffron */
-  --secondary: #000080; /* Navy Blue */
-  --accent: #128807; /* Eco Green */
-  --neutral-dark: #0B0C10;
-  --theme-bg: #FAFAFD; /* Ice White */
-  --theme-card: #FFFFFF;
-  --theme-text: #0A192F; /* Deep Navy */
-  --theme-border: #E2E8F0;
+  --secondary: #128807; /* Eco Green */
+  --accent: #FFFDF6; /* Warm White/Cream */
+  --neutral-dark: #050A30; /* Ashoka Navy Blue */
+  --theme-bg: #FAF9F6; /* Alabaster White */
+  --theme-card: #FFFFFF; /* Pure White */
+  --theme-text: #050A30; /* Ashoka Navy Blue */
+  --theme-border: #E5E7EB;
 }
 
 [data-theme="ganesh-chaturthi"] {

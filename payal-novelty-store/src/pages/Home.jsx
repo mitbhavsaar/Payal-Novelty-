@@ -6,13 +6,17 @@ import ProductScroller from '../components/ProductScroller';
 import { ShieldCheck, Truck, CreditCard, Gift, ArrowRight, MessageSquare } from 'lucide-react';
 import ReviewStars from '../components/ReviewStars';
 import bridalSetImg from '../assets/bridal_set.png';
+import independenceDayHero from '../assets/independence_day_hero.png';
 import SEO from '../components/SEO';
 
 const ThreeDElement = lazy(() => import('../components/ThreeDElement'));
 
 export default function Home() {
-  const { products } = useContext(StoreContext);
+  const { products, activeFestival } = useContext(StoreContext);
   const [show3D, setShow3D] = useState(false);
+
+  const isIndependenceDay = activeFestival && activeFestival.id === 'independence-day';
+  const heroImage = isIndependenceDay ? independenceDayHero : bridalSetImg;
 
   // Take the first 4 products as featured/best selling
   const featuredProducts = products.slice(0, 4);
@@ -167,15 +171,21 @@ export default function Home() {
               ) : (
                 <>
                   <img
-                    src={bridalSetImg}
-                    alt="Payal Novelty Bridal Set Highlight"
+                    src={heroImage}
+                    alt={isIndependenceDay ? "Payal Novelty Independence Day Celebration" : "Payal Novelty Bridal Set Highlight"}
                     className="w-full h-full object-cover rounded-[1.75rem]"
                   />
                   {/* Product Label Badge */}
                   <div className="absolute bottom-6 left-6 bg-neutral-dark/90 backdrop-blur-md border border-theme-border p-4 rounded-2xl shadow-2xl text-left hidden sm:block">
-                    <span className="text-[10px] uppercase font-bold text-primary block tracking-wider">Heritage Collection</span>
-                    <span className="text-sm font-serif font-extrabold text-accent block mt-1">Bridal Emerald Set</span>
-                    <span className="text-xs text-accent/70 block mt-0.5">22k Micro Gold Plated</span>
+                    <span className="text-[10px] uppercase font-bold text-primary block tracking-wider">
+                      {isIndependenceDay ? 'Azadi Festive Offer' : 'Heritage Collection'}
+                    </span>
+                    <span className="text-sm font-serif font-extrabold text-accent block mt-1">
+                      {isIndependenceDay ? 'Happy Independence Day' : 'Bridal Emerald Set'}
+                    </span>
+                    <span className="text-xs text-accent/70 block mt-0.5">
+                      {isIndependenceDay ? 'Special 15% discount site-wide!' : '22k Micro Gold Plated'}
+                    </span>
                   </div>
                 </>
               )}
