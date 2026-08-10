@@ -62,8 +62,6 @@ app.use(express.urlencoded({ extended: true, limit: '10kb' }));
 // 4. Data Sanitization against NoSQL Query Injection
 app.use(mongoSanitize());
 
-// 5. Response Gzip Compression
-app.use(compression());
 
 // 6. Global API Rate Limiting
 app.use('/api', apiLimiter);
