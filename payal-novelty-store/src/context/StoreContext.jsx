@@ -211,7 +211,7 @@ const LOCAL_FESTIVALS_FALLBACK = [
 
 
 export const StoreProvider = ({ children }) => {
-  const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000';
+  const BACKEND_URL = import.meta.env.VITE_BACKEND_URL || (import.meta.env.DEV ? 'http://localhost:5000' : '');
   const API_URL = `${BACKEND_URL}/api`;
 
   const [products, setProducts] = useState(DEFAULT_PRODUCTS);
