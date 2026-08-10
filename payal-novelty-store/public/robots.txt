@@ -1,0 +1,7 @@
+# Crawling configuration for Payal Novelty Store
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /customer/dashboard
+
+Sitemap: https://payalnovelty.com/sitemap.xml

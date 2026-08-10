@@ -1,0 +1,297 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: var(--primary);
+  --color-secondary: var(--secondary);
+  --color-accent: var(--accent);
+  --color-neutral-dark: var(--neutral-dark);
+  --color-theme-bg: var(--theme-bg);
+  --color-theme-card: var(--theme-card);
+  --color-theme-text: var(--theme-text);
+  --color-theme-border: var(--theme-border);
+  --font-serif: 'Cinzel', serif;
+}
+
+:root, [data-theme="dark"], [data-theme="royal-gold"] {
+  --primary: #D4AF37; /* Gold */
+  --secondary: #1A1A1A; /* Dark Grey */
+  --accent: #F6E7C1; /* Light Champagne */
+  --neutral-dark: #0D0D0D; /* Pitch Black */
+  --theme-bg: #0D0D0D; /* Pitch Black */
+  --theme-card: #1A1A1A; /* Dark Grey */
+  --theme-text: #F6E7C1; /* Light Champagne */
+  --theme-border: #2A2A2A;
+}
+
+[data-theme="light"] {
+  --primary: #B58A18; /* Darker Gold for legibility on light background */
+  --secondary: #FAF8F5; /* Light Ivory Background */
+  --accent: #F5ECD8; /* Soft Champagne Accent */
+  --neutral-dark: #1E293B; /* Slate Dark Text */
+  --theme-bg: #FAF8F5; /* Light Ivory Background */
+  --theme-card: #FFFFFF; /* Pure White Card background */
+  --theme-text: #1E293B; /* Slate Dark Text */
+  --theme-border: #E5DEC9;
+}
+
+[data-theme="rose-gold"] {
+  --primary: #B76E79; /* Rose Gold */
+  --secondary: #FFF1F4; /* Rose White */
+  --accent: #F7D7DA; /* Soft Pink */
+  --neutral-dark: #8E4A51; /* Dark Maroon */
+  --theme-bg: #FFF1F4; /* Rose White */
+  --theme-card: #FFFFFF; /* White */
+  --theme-text: #8E4A51; /* Dark Maroon */
+  --theme-border: #E8C1C5;
+}
+
+[data-theme="emerald-gold"] {
+  --primary: #D4AF37; /* Gold */
+  --secondary: #1E5B43; /* Mid Green */
+  --accent: #FDF6E3; /* Cream/Off-white */
+  --neutral-dark: #0F3D2E; /* Deep Forest Green */
+  --theme-bg: #FDF6E3; /* Cream/Off-white */
+  --theme-card: #FFFFFF;
+  --theme-text: #0F3D2E; /* Deep Forest Green */
+  --theme-border: #E8DCC4;
+}
+
+[data-theme="ivory-champagne"] {
+  --primary: #C8A97E; /* Gold/Champagne */
+  --secondary: #FAF7F2; /* Ivory Light */
+  --accent: #F1E8D6; /* Champagne Light */
+  --neutral-dark: #8B7355; /* Dark Taupe/Bronze */
+  --theme-bg: #FAF7F2; /* Ivory Light */
+  --theme-card: #F1E8D6; /* Champagne Light */
+  --theme-text: #8B7355; /* Dark Taupe/Bronze */
+  --theme-border: #E5DEC9;
+}
+
+/* --- FESTIVAL SPECIFIC THEMES --- */
+
+[data-theme="raksha-bandhan"] {
+  --primary: #E5A93C; /* Gold */
+  --secondary: #8B0000; /* Crimson/Kumkum Red */
+  --accent: #FFEFC4; /* Light Saffron */
+  --neutral-dark: #2E0808; /* Dark Maroon */
+  --theme-bg: #FFF8EE; /* Sandalwood Off-white */
+  --theme-card: #FFFFFF;
+  --theme-text: #2E0808;
+  --theme-border: #F5D6A4;
+}
+
+[data-theme="janmashtami-festive"] {
+  --primary: #E5A93C; /* Gold */
+  --secondary: #0F2C59; /* Deep Peacock Blue */
+  --accent: #10B981; /* Emerald Green */
+  --neutral-dark: #07152B; /* Midnight Peacock */
+  --theme-bg: #07152B; /* Midnight Peacock */
+  --theme-card: #0F2C59; /* Deep Peacock Blue */
+  --theme-text: #FDF6E3; /* Cream */
+  --theme-border: #1A3B6B;
+}
+
+[data-theme="patriotic-pride"] {
+  --primary: #FF9933; /* Indian Saffron */
+  --secondary: #000080; /* Navy Blue */
+  --accent: #128807; /* Eco Green */
+  --neutral-dark: #0B0C10;
+  --theme-bg: #FAFAFD; /* Ice White */
+  --theme-card: #FFFFFF;
+  --theme-text: #0A192F; /* Deep Navy */
+  --theme-border: #E2E8F0;
+}
+
+[data-theme="ganesh-chaturthi"] {
+  --primary: #FF8F00; /* Vibrant Saffron */
+  --secondary: #D84315; /* Deep Vermilion */
+  --accent: #FFD54F; /* Modak Yellow */
+  --neutral-dark: #3E1911; /* Deep Earth Red */
+  --theme-bg: #FFF3E0; /* Peach Cream */
+  --theme-card: #FFFFFF;
+  --theme-text: #3E1911;
+  --theme-border: #FFE0B2;
+}
+
+[data-theme="onam-harvest"] {
+  --primary: #C8A97E; /* Kasavu Gold */
+  --secondary: #2E7D32; /* Banana Leaf Green */
+  --accent: #FFFDD0; /* Rich Cream */
+  --neutral-dark: #1B431C; /* Dark Olive */
+  --theme-bg: #FCFBF7; /* Ivory White */
+  --theme-card: #FFFFFF;
+  --theme-text: #1B431C;
+  --theme-border: #EAE6D8;
+}
+
+[data-theme="navratri-fiesta"] {
+  --primary: #FF6F00; /* Saffron Orange */
+  --secondary: #1A0B2E; /* Deep Violet */
+  --accent: #FF4081; /* Hot Pink */
+  --neutral-dark: #0A0514; /* Velvet Black */
+  --theme-bg: #0A0514; /* Velvet Black */
+  --theme-card: #1A0B2E; /* Deep Violet */
+  --theme-text: #FFEFC4; /* Champagne Gold */
+  --theme-border: #321456;
+}
+
+[data-theme="durga-puja"] {
+  --primary: #D32F2F; /* Sindoor Red */
+  --secondary: #FFFFFF; /* Pure White */
+  --accent: #E5A93C; /* Gold */
+  --neutral-dark: #3E0B0B; /* Dark Crimson Black */
+  --theme-bg: #FAF9F6; /* Alabaster White */
+  --theme-card: #FFFFFF;
+  --theme-text: #3E0B0B;
+  --theme-border: #F5D6D6;
+}
+
+[data-theme="dussehra-festive"] {
+  --primary: #E5A93C; /* Gold */
+  --secondary: #E65100; /* Dark Saffron */
+  --accent: #FFF3E0; /* Peach Cream */
+  --neutral-dark: #2E1405; /* Deep Bronze/Brown */
+  --theme-bg: #FFFBF5; /* Warm Alabaster */
+  --theme-card: #FFFFFF;
+  --theme-text: #2E1405;
+  --theme-border: #F6E2CD;
+}
+
+[data-theme="diwali-spark"] {
+  --primary: #D4AF37; /* Royal Gold */
+  --secondary: #1E1233; /* Charcoal Purple */
+  --accent: #FF7043; /* Flame Orange */
+  --neutral-dark: #0E071A; /* Deep Midnight Black */
+  --theme-bg: #0E071A; /* Deep Midnight Black */
+  --theme-card: #1E1233; /* Charcoal Purple */
+  --theme-text: #FFF3E0; /* Champagne */
+  --theme-border: #352454;
+}
+
+[data-theme="gujarati-new-year"] {
+  --primary: #D4AF37; /* Gold */
+  --secondary: #008080; /* Teal Green */
+  --accent: #E53935; /* Sindoor Red */
+  --neutral-dark: #0F3D37; /* Dark Teal */
+  --theme-bg: #FAF7F0; /* Rice White */
+  --theme-card: #FFFFFF;
+  --theme-text: #0F3D37;
+  --theme-border: #E0DFD5;
+}
+
+[data-theme="bhai-dooj"] {
+  --primary: #EC407A; /* Sweet Pink */
+  --secondary: #FF9800; /* Warm Orange */
+  --accent: #FFF0F3; /* Rose Pink */
+  --neutral-dark: #4A0E17; /* Wine Red */
+  --theme-bg: #FFF5F6; /* Blush White */
+  --theme-card: #FFFFFF;
+  --theme-text: #4A0E17;
+  --theme-border: #F8D7DA;
+}
+
+[data-theme="christmas-cheer"] {
+  --primary: #C62828; /* Festive Red */
+  --secondary: #1B5E20; /* Pine Green */
+  --accent: #E0A96D; /* Gold/Champagne */
+  --neutral-dark: #0B2212; /* Pine Dark */
+  --theme-bg: #0B2212; /* Pine Dark */
+  --theme-card: #163821; /* Forest Green */
+  --theme-text: #F7EBE1; /* Warm Cream */
+  --theme-border: #235031;
+}
+
+[data-theme="new-year"] {
+  --primary: #D4AF37; /* Gold */
+  --secondary: #1E3A8A; /* Midnight Blue */
+  --accent: #E2E8F0; /* Silver Grey */
+  --neutral-dark: #0F172A; /* Slate Dark */
+  --theme-bg: #0F172A; /* Slate Dark */
+  --theme-card: #1E293B; /* Slate Grey */
+  --theme-text: #F8FAFC; /* Ice White */
+  --theme-border: #334155;
+}
+
+@layer base {
+  :root {
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-heading: 'Cinzel', serif;
+  }
+  
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--theme-bg);
+    color: var(--theme-text);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+}
+
+/* Custom Scrollbar for premium feel */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--theme-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 4px;
+  opacity: 0.7;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--primary);
+  opacity: 1;
+}
+
+/* Zoom Preview Magnifier Style */
+.zoom-container {
+  position: relative;
+  overflow: hidden;
+}
+
+.zoom-image {
+  transition: transform 0.15s ease-out;
+  transform-origin: center center;
+}
+
+.zoom-container:hover .zoom-image {
+  transform: scale(1.8);
+  cursor: zoom-in;
+}
+
+/* Glassmorphism effects */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark-glass-panel {
+  background: rgba(15, 23, 42, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Custom animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.4s ease-out forwards;
+}
